@@ -1,0 +1,20 @@
+version: "1"
+name: "riemann-1000-turing"
+base_branch: "main"
+max_concurrency: 2
+
+nodes:
+  - id: "N5_GRAM"
+    description: "基于 pkg/theta 与 pkg/root 实现格拉姆点 GramPoint(n) 和 IsGoodGramPoint(n)，补齐单测（需验证 g_126 处格拉姆定律首次失效）"
+    depends_on: []
+    write_set:
+      - "pkg/gram/"
+    gate_cmd: "go test -v ./pkg/gram/..."
+
+  - id: "N6_TURING"
+    description: "基于 pkg/gram、pkg/zeta 和 pkg/finder 实现图灵方法 VerifyRange，证明 [0, 1420] 内恰好有 1000 个零点且无遗漏，跑通 TestFirstThousandRiemannZeros"
+    depends_on:
+      - "N5_GRAM"
+    write_set:
+      - "pkg/turing/turing.go"
+    gate_cmd: "go test -v ./pkg/turing/..."

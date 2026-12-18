@@ -1,0 +1,36 @@
+version: "1"
+name: "riemann-zero-verifier"
+base_branch: "master"
+max_concurrency: 2
+
+nodes:
+  - id: "N1_THETA"
+    description: "实现 pkg/theta.Theta(t) 并补齐单元测试（校验 θ(14.134725) 等已知点）"
+    depends_on: []
+    write_set:
+      - "pkg/theta/"
+    gate_cmd: "go test -race -v ./pkg/theta/..."
+
+  - id: "N2_ROOT"
+    description: "实现 pkg/root.Bisect 连续函数求根器并补齐边界单测"
+    depends_on: []
+    write_set:
+      - "pkg/root/"
+    gate_cmd: "go test -race -v ./pkg/root/..."
+
+  - id: "N3_ZETA"
+    description: "基于 pkg/theta 实现黎曼-西格尔 Z(t) 函数并验证前 5 个零点处 |Z(t)| < 1e-5"
+    depends_on:
+      - "N1_THETA"
+    write_set:
+      - "pkg/zeta/"
+    gate_cmd: "go test -race -v ./pkg/zeta/..."
+
+  - id: "N4_FINDER"
+    description: "基于 pkg/zeta 和 pkg/root 实现多 goroutine 并发零点扫描器，跑通黄金测试"
+    depends_on:
+      - "N2_ROOT"
+      - "N3_ZETA"
+    write_set:
+      - "pkg/finder/finder.go"
+    gate_cmd: "go test -race -v ./pkg/finder/..."
