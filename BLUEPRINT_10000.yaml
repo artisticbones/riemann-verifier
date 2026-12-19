@@ -1,6 +1,12 @@
-﻿version: "1"
+﻿# Phase 3: 格拉姆块划分、Lehmer 现象检测与前 10,000 零点并发认证
+# 涉及定理/公式:
+#   - 格拉姆块（Gram Block）与 Rosser 经验规则: 用相邻好格拉姆点 [g_a, g_b] 包裹坏格拉姆点（如 [g_125, g_127] 包裹 g_126），并精确统计 0..1000 内 42 次失效
+#   - Lehmer 现象（Lehmer Pair）: 一对极其接近的连续零点，其间 |Z(t)| 峰值极小（接近不穿过零轴），验证首个 Lehmer 对 #6709/#6710（7005.062866 / 7005.100565，间距 ≈ 0.0377，PeakAbsZ < 0.01）
+#   - 图灵方法（Turing's Method）结合自适应细分: 按格拉姆块并发扫描并在变号数不足时递归折半加密，最终以图灵上下界认证零点完整性
+# 验证目标: 在 [0, 9878.0] 内无数据竞争地认证全部 10,000 个非平凡零点（γ_10000 ≈ 9877.782654）并检出首个 Lehmer 对
+version: "1"
 name: "riemann-10000-lehmer"
-base_branch: "test/blueprint-agy-10k"
+base_branch: "master"
 max_concurrency: 2
 
 nodes:

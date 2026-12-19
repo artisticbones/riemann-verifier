@@ -1,3 +1,9 @@
+# Phase 1: 临界线前 5 个非平凡零点定位（基础数值设施）
+# 涉及定理/公式:
+#   - 黎曼-西格尔 Theta 函数: θ(t) = Im log Γ(1/4 + it/2) - (t/2) log π（Stirling 渐近展开）
+#   - 黎曼-西格尔公式与 Hardy Z 函数: Z(t) = e^{iθ(t)} ζ(1/2 + it)（主和项 + Gabcke 余项积分），实值且与 ζ(1/2+it) 同零点
+#   - 介值定理（Bolzano 定理）: 若 Z(a)·Z(b) < 0，则在 (a, b) 内必存在至少一个实零点（二分法求根）
+# 验证目标: 精确找出前 5 个非平凡零点（14.1347251417 ... 32.9350615877）
 version: "1"
 name: "riemann-zero-verifier"
 base_branch: "master"
