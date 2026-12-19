@@ -1,0 +1,28 @@
+version: "1"
+language: go
+sandbox:
+  worktree_dir: .loop/worktrees
+gates:
+  timeout_sec: 120
+  lint_cmd: go vet ./...
+  required_docs:
+    - .loop/SPEC.md
+    - .loop/DESIGN.md
+    - .loop/TEST_PLAN.md
+  protected_regex:
+    - ^\.loop/SPEC\.md$
+    - _test\.go$
+  stages:
+    - name: unit
+      cmd: go test -race -ldflags=-extldflags=-Wl,--disable-high-entropy-va,--disable-dynamicbase -v -count=1 ./pkg/gramblock/... ./pkg/lehmer/...
+      continue_on_fail: false
+    - name: certify10k
+      cmd: go test -race -ldflags=-extldflags=-Wl,--disable-high-entropy-va,--disable-dynamicbase -v -count=1 ./pkg/certify/...
+      continue_on_fail: false
+circuit_breaker:
+  max_rounds: 5
+  stop_on_same_error: true
+  rollback_on_regression: true
+agents:
+  default: gemini
+  timeout_sec: 600
