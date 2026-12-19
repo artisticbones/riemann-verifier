@@ -9,14 +9,14 @@ nodes:
     depends_on: []
     write_set:
       - "pkg/gramblock/gramblock.go"
-    gate_cmd: "go test -race -ldflags=\"-extldflags=-Wl,--disable-high-entropy-va,--disable-dynamicbase\" -v ./pkg/gramblock/..."
+    gate_cmd: "go test -race -ldflags=-extldflags=-Wl,--disable-high-entropy-va,--disable-dynamicbase -v ./pkg/gramblock/..."
 
   - id: "N8_LEHMER"
     description: "实现 pkg/lehmer 的 RefineBlock 自适应细分求根与 FindClosestPairs 紧邻零点对检测，隔离 7005.06/7005.10 首个 Lehmer 对"
     depends_on: []
     write_set:
       - "pkg/lehmer/lehmer.go"
-    gate_cmd: "go test -race -ldflags=\"-extldflags=-Wl,--disable-high-entropy-va,--disable-dynamicbase\" -v ./pkg/lehmer/..."
+    gate_cmd: "go test -race -ldflags=-extldflags=-Wl,--disable-high-entropy-va,--disable-dynamicbase -v ./pkg/lehmer/..."
 
   - id: "N9_CERTIFY10K"
     description: "基于 pkg/gramblock、pkg/lehmer 与 pkg/turing 实现 pkg/certify.CertifyRange 并发认证 [0, 9878] 全部 10,000 个零点并定位首个 Lehmer 对"
@@ -25,4 +25,4 @@ nodes:
       - "N8_LEHMER"
     write_set:
       - "pkg/certify/certify.go"
-    gate_cmd: "go test -race -ldflags=\"-extldflags=-Wl,--disable-high-entropy-va,--disable-dynamicbase\" -v ./pkg/certify/..."
+    gate_cmd: "go test -race -ldflags=-extldflags=-Wl,--disable-high-entropy-va,--disable-dynamicbase -v ./pkg/certify/..."
