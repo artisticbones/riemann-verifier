@@ -1,6 +1,6 @@
-version: "1"
+﻿version: "1"
 name: "riemann-10000-lehmer"
-base_branch: "feat/phase3-10k-long-horizon"
+base_branch: "test/blueprint-agy-10k"
 max_concurrency: 2
 
 nodes:
@@ -26,3 +26,4 @@ nodes:
     write_set:
       - "pkg/certify/certify.go"
     gate_cmd: "go test -race -ldflags=-extldflags=-Wl,--disable-high-entropy-va,--disable-dynamicbase -v ./pkg/certify/..."
+
